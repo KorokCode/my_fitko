@@ -1,0 +1,12 @@
+{% extends "base.html"%}
+
+{% block title%}
+Streak
+{% endblock %}
+
+{% block profile%}
+{% load static %}
+<h3>Streak</h3>
+<img class="picture container" src="{% static 'fire_logo.png'%}">
+<p class="container">Days: {{ streaks.streak }}</p>
+{% endblock %}

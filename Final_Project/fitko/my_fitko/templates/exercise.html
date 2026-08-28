@@ -1,0 +1,12 @@
+{% extends "base.html"%}
+
+{% block title%}
+Exercises
+{% endblock %}
+
+{% block profile%}
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success container mt-3" href="{% url 'while_exercise'%}">Start Exercise</button>
+</form>
+{% endblock %}

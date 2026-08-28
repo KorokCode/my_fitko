@@ -1,0 +1,42 @@
+{% extends "base.html"%}
+
+{% block title%}
+Exercises
+{% endblock %}
+
+{% block profile%}
+<div class="text-center">
+<h2>{{ wname }}</h2>
+<form method="POST">
+  {% csrf_token %}
+  <button class="btn btn-warning text-white" name="change_name" value="{{wname}}" type="submit">Change name</button>
+</form>
+<table class="table mt-3">
+  <thead class="table-success">
+    <tr>
+      <th scope="col">Workout</th>
+      <th scope="col">Sets</th>
+      <th scope="col">Weight</th>
+      <th scope="col"></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for workout in workouts %}
+    <tr>
+      <td>{{ workout.exercise }}</td>
+      <td>{{ workout.number_of_sets }}</td>
+      <td>{{ workout.weight}}</td>
+      <td>
+        <form method="POST">
+        {% csrf_token %}
+        <input hidden name="edit" value="edit">
+        <button class="btn btn-warning text-white" name="unique_exercise_id" value="{{ workout.unique_exercise_id}}" type="submit">Edit</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</div>
+{% endblock %}

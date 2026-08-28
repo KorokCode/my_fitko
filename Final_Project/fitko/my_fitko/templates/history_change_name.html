@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}
+Change name
+{% endblock %}
+
+{% block profile %}
+
+<div class="flex-column container">
+<h2>Change exercise name</h2>
+<form class="mt-3" method="POST">
+  {% csrf_token %}
+    <div class="form-group d-flex justify-content-center">
+        <input name="new_name" placeholder="Enter new training name" required>
+        <button type="submit" name="old_name" value="{{wid}}" class="btn btn-success">Edit</button>
+    </div>
+</form>
+</div>
+{% endblock %}

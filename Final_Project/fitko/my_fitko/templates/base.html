@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}
+        Django App
+      {% endblock %}
+    </title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"  rel="stylesheet" />
+    {% load static %}
+    <link rel="stylesheet" href="{%static 'styles.css' %}">
+  </head>
+  <body>
+    
+    <div class="header">
+      {% load static %}
+      <img class="picture" src="{% static 'dumbbell.png'%}">
+      <h1>MY FITKO</h1>
+    </div>
+
+
+    <ul class="nav w-100 d-flex">
+      {%if user.is_authenticated %}
+      <li class="nav-item">
+        <a class="nav-link text-success" href="{% url 'home'%}">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-success" href="{% url 'profile'%}">Profile</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-success" href="{% url 'streak'%}">Streak</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link text-success" href="{% url 'add_exercise'%}">Add Exercise</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-success" href="{% url 'while_exercise'%}">Exercises</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-success" href="{% url 'history'%}">History</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-success" href="{% url 'my_fitko_settings'%}">Settings</a>
+      </li>
+
+
+
+
+      <li class="nav-item logout">
+        <a class="nav-link text-success" href="{% url 'logout_view'%}">Logout</a>
+      </li>
+      
+      {% endif %} 
+      {% if not user.is_authenticated %}
+      <li class="nav-item">
+        <a class="nav-link text-success" href="{% url 'register'%}">Register</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-success" href="{% url 'login'%}">Login</a>
+      </li>
+      {% endif%}
+
+    </ul>
+
+    <div class="container">{% block content %} {% endblock %}</div>
+
+    <div>{%block profile%} {%endblock%}</div>
+
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js" ></script>
+  </body>
+</html>

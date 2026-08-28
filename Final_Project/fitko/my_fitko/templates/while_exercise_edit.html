@@ -1,0 +1,29 @@
+{% extends "base.html"%}
+
+{% block title%}
+Exercises
+{% endblock %}
+
+{% block profile%}
+<div class="container mt-3">
+    <div class="col-md-6 mx-auto">
+        
+        <form class="mt-3" method="POST">
+        {% csrf_token %}
+        <!-- <div class="form-group">
+            <input class="form-control"  value="{{workouts.exercise}}" placeholder="">
+        </div> -->
+        <div class="form-group">
+            <input class="form-control" name="number_of_sets" value = "{{workouts.number_of_sets}}" placeholder="">
+        </div>
+        <div class="form-group">
+            <input class="form-control" name="weight" value = "{{workouts.weight}}" placeholder="">
+        </div>
+        <div class="text-center">
+            <input hidden name="unique_exercise_id" value="{{ workouts.unique_exercise_id }}">
+            <button type="submit" name="action" value="submit_changes" class="btn btn-warning text-white">Submit changes</button>
+        </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

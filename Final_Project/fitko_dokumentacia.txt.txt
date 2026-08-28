@@ -1,0 +1,25 @@
+MY_FITKO
+
+- Aplikacia zaznamenava historiu, vlastny profil, streak, podporuje pridanie vlastnych cviceni, vytvaranie si vlastnych workoutov
+
+Na ktorých veciach sa pracuje:
+- Zmena nazvov svojich workoutov a lepsia customizacia
+    - menit nazvy workoutov
+
+
+    - menit pocas workoutov (V)    
+    - menit po workoute (v historii) (V)
+
+- Skraslit kod, vymysliet lepsie nazvy, optimalizovat kod
+
+
+- Prepojenie streaku spolu s profilom 
+- Pridanie vlastnej fotky
+- Skraslit dizajn
+- Vytvorit pridavanie si kamaratov (a vsetko s tym spojene)
+- Zlepsit bezpecnost mojej aplikacie
+
+Vyriesene:
+- Lepsi streak management (V)
+- Pridavanie viac veci o svojom workoute (V)
+- Pridaj dlhsie heslo pre bezpecnost (Javascript a backend) (V)

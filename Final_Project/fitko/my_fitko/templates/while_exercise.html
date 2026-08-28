@@ -1,0 +1,87 @@
+{% extends "base.html"%}
+
+{% block title%}
+Exercises
+{% endblock %}
+
+{% block profile%}
+
+<div class="flex-column container">
+<form method="POST">
+  {% csrf_token %}
+<select name="exercise" class="form-select form-select-sm container mt-3" aria-label=".form-select-sm example">
+  <option selected disabled>SELECT EXERCISE</option>
+  {% for exercise in exercises %}
+  <option value="{{ exercise.id }}" >{{ exercise.name }}</option>
+  {% endfor %}
+  <!-- <option value="2">T</option>
+  <option value="3">Three</option> -->
+</select>
+<div class="form-group">
+  <input name="number_of_sets" class="form-control mt-3" placeholder="Enter number of sets" required>
+</div>
+<div>
+  <input name="weight" class="form-control mt-3" placeholder="Enter the weight">
+</div>
+<div class="text-center mt-3">
+    <button type="submit" name="action" value="submit" class="btn btn-success">Submit</button>
+</div>
+</form>
+
+<table class="table mt-3">
+  <thead class="table-success">
+    <tr>
+      <th scope="col">Workout</th>
+      <th scope="col">Sets</th>
+      <th scope="col">Weight</th>
+      <th scoope="col"></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for workout in workouts %}
+    <tr>
+      <td>{{ workout.exercise }}</td>
+      <td>{{ workout.number_of_sets }}</td>
+      <td>{{ workout.weight }}</td>
+      <form method="POST">
+        {% csrf_token %}
+        <td>
+          <input type="hidden" name="unique_exercise_id" value="{{ workout.unique_exercise_id }}">
+          <button class="btn btn-warning text-white" name="action" value="edit" type="submit">Edit</button>
+        </td>
+      </form>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<form method="POST">
+  {% csrf_token%}
+  <div class="text-center mt-3 mb-3" data-toggle="modal" data-target="#exampleModalLong">
+    <button type="button" class="btn btn-success">Save Exercise</button>
+  </div>
+
+    <!-- Modal -->
+  <div class="modal fade" id="exampleModalLong" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Are you sure?</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          Do you really want to save your workout?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-warning text-white" data-dismiss="modal">Close</button>
+          <button type="submit" name="action" value="save" class="btn btn-success">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+</div>
+{% endblock %}

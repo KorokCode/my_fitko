@@ -1,0 +1,18 @@
+{% extends "base.html"%}
+
+{% block title%}
+History
+{% endblock %}
+
+{% block profile%}
+<form method="POST">
+<div class="card container mt-3" style="width: 18rem;">
+  <ul class="list-group list-group-flush">
+    {% csrf_token %}
+    {% for wid, wname in workout_lists %}
+    <button type="submit" value="{{ wid }}" name="workout_id" class="list-group-item" style="text-align: center;">{{wname}}</button>
+    {% endfor %}
+  </ul>
+</div>
+</form>
+{% endblock %}
